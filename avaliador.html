@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVA-FM · Fadiga mental</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:680px;padding:0 16px 32px;background:#edf3f1;color:#163535;font:16px/1.5 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 4px}header b{letter-spacing:1px}svg{vertical-align:middle;margin-right:8px}small,p,footer{color:#4c6666}main{background:white;border:1px solid #dae5e1;border-radius:22px;padding:clamp(18px,5vw,42px);box-shadow:0 10px 30px #143a3110}nav{background:#eaf1ef;border-radius:12px;padding:4px;gap:0}button,input{font:inherit;border-radius:10px;width:100%;padding:12px;border:1px solid #bdceca;background:white;color:inherit}button{cursor:pointer;font-weight:600;touch-action:manipulation}nav button{border:none;background:none;font-size:14px}nav .on{background:white;box-shadow:0 1px 5px #18363619;color:#00685e}h1{font:500 clamp(26px,5vw,37px)/1.18 Georgia;letter-spacing:-.5px;margin:28px 0 12px}p{font-size:15px;margin:12px 0 24px}.anchors{display:flex;justify-content:space-between;font-size:14px;font-weight:600;line-height:1.32;align-items:end;margin-top:34px}.anchors span:last-child{text-align:right;max-width:56%}#pad{padding:32px 12px;margin:0 -12px 20px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}#line{height:3px;background:#243333;position:relative}#line:before,#line:after,#pin{content:"";position:absolute;background:#243333;top:50%;transform:translate(-50%,-50%);width:3px;height:20px}#line:after{left:100%}#pin{background:#00675e;height:36px;z-index:1;width:4px}#pin:before{content:"";position:absolute;top:-6px;left:-4px;background:inherit;width:12px;height:12px;border-radius:50%}.primary{background:#00675e;color:white;border:none;padding:15px}.primary:disabled{background:#dce6e3;color:#536864}footer{text-align:center;font-size:13px;margin:18px}label{display:block;margin:16px 0;font-weight:600}input{margin-top:6px;font-weight:400}#msg{color:#994019}#msg:empty{display:none}.plain{border:none;background:none;color:#00675e}summary{cursor:pointer;padding:12px 0}strong{color:#00675e} [hidden]{display:none!important}
+</style>
+<header><b><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#00675e"/><path d="M7 13v8m0-4h20m0-4v8M19 9v16" stroke="white" stroke-width="2"/></svg>EVA-FM</b><small>Fadiga mental</small></header>
+<style>
+select{width:100%;padding:12px;border:1px solid #bdceca;border-radius:10px;color:inherit;background:white;font:inherit;margin-top:6px}button+button:not(nav button),details button{margin-top:10px}.row button{margin:0!important}small,#list{overflow-wrap:anywhere}#list{white-space:pre-line;line-height:2}#ref{height:3px;background:#243333;position:relative;margin:32px 0}#target{position:absolute;top:-12px;height:27px;width:3px;transform:translateX(-50%);background:#00675e}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}input[type=checkbox]{width:auto}#meta{display:block;margin-top:12px}nav button{padding:10px 4px}summary{color:#00675e}button:focus-visible,#pad:focus-visible{outline:3px solid #218b83}
+</style>
+<main>
+<nav id="tabs"><button id="practice" class="on">Familiarização</button><button id="admin">Avaliador</button></nav>
+<form id="gate" hidden><h1 id="gateTitle"></h1><p id="notice"></p>
+<label>Senha local<input type="password" id="pw" autocomplete="off" required minlength="8"></label>
+<label id="repeatLabel">Repita a senha<input type="password" id="repeat" autocomplete="off"></label><button class="primary" id="unlock">Continuar</button></form>
+<section id="panel" hidden>
+<div class="row"><b>Painel do avaliador</b><button id="lock" style="width:auto">Bloquear</button></div>
+<div id="next" hidden><p id="last"></p><button id="newAth" class="primary">Próximo atleta</button><button id="same">Novo momento do mesmo atleta</button></div>
+<form id="prep"><h1>Preparar coleta</h1><p>Use códigos sem nomes. Escolha uma sessão diferente a cada dia.</p>
+<label>Sessão<input id="sessionCode" required placeholder="S01"></label>
+<label>Atleta<input id="ath" required placeholder="A01"></label>
+<label>Momento<select id="moment"><option value="">Selecione</option><option value="PRE">Pré</option><option value="POS">Pós</option><option value="RETESTE">Reteste</option></select></label>
+<label><input type="checkbox" id="audio"> Retorno numérico para leitor de tela</label>
+<button class="primary">Abrir escala e bloquear painel</button>
+<button type="button" id="gesture">Testar precisão do gesto</button>
+</form>
+<details id="records"><summary>Conferir sessões e exportar</summary><label>Sessão<select id="filter"></select></label><p id="list"></p><button id="csv">Exportar EVA da sessão</button><button id="all">Exportar histórico EVA</button><button id="gc">Exportar gestos da sessão</button><button class="plain" id="erase">Excluir sessão selecionada</button></details>
+<button class="plain" id="demo">Demonstração com resultado</button>
+<p>Os registros ficam neste navegador. Evite abas privadas e confira os arquivos exportados antes de encerrar a sessão.</p></section>
+<section id="scale"><small id="meta"></small><h1 id="question"></h1>
+<p id="hint"></p><div id="ref" hidden><i id="target"></i></div>
+<div class="anchors" id="anchors"><span>Sem cansaço<br>mental</span><span>Completamente cansado mentalmente</span></div>
+<div id="pad" role="group" tabindex="0" aria-label="Linha de resposta. Use Início, Fim ou as setas."><div id="line"><i id="pin" hidden></i></div></div>
+<details id="assist"><summary>Controles acessíveis</summary><p>Escolha uma extremidade e ajuste a posição.</p><div class="row"><button id="low">Início</button><button id="high">Fim</button></div><div class="row" style="margin:10px 0"><button id="less">Diminuir</button><button id="more">Aumentar</button></div></details>
+<div class="sr" id="spoken" aria-live="polite"></div>
+<button id="save" disabled class="primary">Confirmar resposta</button><button id="cancel" class="plain">Cancelar</button></section>
+<section id="done" hidden><h1 id="titleDone"></h1><p id="result"></p><button id="again" class="primary"></button></section>
+<p id="msg" role="alert"></p></main><footer>Piloto v2.0 · Sem sincronização</footer>
+<script src="app2.js"></script></html>
